@@ -29,7 +29,7 @@
 
     <div class="mb-3">
         <label asp-for="EnrollmentDate" class="form-label"></label>
-        <input asp-for="EnrollmentDate" class="form-control" type="date" />
+        <input asp-for="EnrollmentDate" class="form-control" type="date" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
         <span asp-validation-for="EnrollmentDate" class="text-danger"></span>
     </div>
 

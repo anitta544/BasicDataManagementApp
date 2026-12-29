@@ -28,6 +28,11 @@ public class StudentsController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Create(Student student)
     {
+        if (student.EnrollmentDate.Date > DateTime.Today)
+        {
+            ModelState.AddModelError("EnrollmentDate", "Enrollment date cannot be in the future.");
+        }
+
         if (!ModelState.IsValid)
         {
             return View(student);
@@ -56,6 +61,11 @@ public class StudentsController : Controller
         if (id != student.Id)
         {
             return BadRequest();
+        }
+
+        if (student.EnrollmentDate.Date > DateTime.Today)
+        {
+            ModelState.AddModelError("EnrollmentDate", "Enrollment date cannot be in the future.");
         }
 
         if (!ModelState.IsValid)
